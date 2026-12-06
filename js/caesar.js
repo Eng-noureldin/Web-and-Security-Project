@@ -133,7 +133,13 @@ function initializeCaesarUI() {
 
         try {
             const text = textInput.value;
-            const key = Number(keyInput.value);
+            const keyValue = keyInput.value.trim();
+
+            if (keyValue === "") {
+                throw new RangeError("Key must be between 0 and 25.");
+            }
+
+            const key = Number(keyValue);
 
             const transformed = decryptMode ? decrypt(text, key) : encrypt(text, key);
             output.textContent = transformed;
@@ -168,6 +174,6 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-    module.exports = { encrypt, decrypt, validateKey };
+    module.exports = { encrypt, decrypt, validateText, validateKey, getLetterInfo };
 }
 
