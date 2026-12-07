@@ -1,179 +1,133 @@
+/**
+ * Validates the input text and Caesar shift key.
+ * @param {string} text - Input text.
+ * @param {number} key - Integer shift key between 0 and 25.
+ * @returns {{ valid: boolean, error?: string }}
+ */
+export function validate(text, key) {
+  if (typeof text !== "string") {
+    return {
+      valid: false,
+      error: "Input text must be a string."
+    };
+  }
 
-function encrypt(text, key) {
-    validateText(text);
-    validateKey(key);
+  if (!Number.isInteger(key) || key < 0 || key > 25) {
+    return {
+      valid: false,
+      error: "Invalid key. Enter an integer between 0 and 25."
+    };
+  }
 
-    let result = "";
-
-    for (let i = 0; i < text.length; i++) {
-        let char = text[i];
-        let code;
-        let base;
-
-        if (char >= 'A' && char <= 'Z') {
-            code = char.charCodeAt(0) - 65;
-            base = 65;
-        } else if (char >= 'a' && char <= 'z') {
-            code = char.charCodeAt(0) - 97;
-            base = 97;
-        } else {
-            result += char;
-            continue;
-        }
-
-        result += String.fromCharCode(((code + key) % 26 + 26) % 26 + base);
-    }
-
-    return result;
+  return { valid: true };
 }
 
-function decrypt(text, key) {
-    validateText(text);
-    validateKey(key);
-    return encrypt(text, (26 - key) % 26);
+function normalizeModulo(value) {
+  return ((value % 26) + 26) % 26;
 }
 
-function validateText(text) {
-    if (typeof text !== "string") {
-        throw new TypeError("Text must be a string.");
-    }
-}
+/**
+ * Encrypts plaintext using the Caesar Cipher.
+ * @param {string} text
+ * @param {number} key
+ * @returns {string}
+ */
+export function encrypt(text, key) {
+  const validation = validate(text, key);
+  if (!validation.valid) {
+    throw new Error(validation.error);
+  }
 
-function validateKey(key) {
-    if (!Number.isInteger(key)) {
-        throw new TypeError("Key must be an integer.");
-    }
+  let result = "";
 
-    if (key < 0 || key > 25) {
-        throw new RangeError("Key must be between 0 and 25.");
-    }
-}
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
 
-function getLetterInfo(text, key, decryptMode = false) {
-    const steps = [];
-    let number = 1;
-
-    for (let i = 0; i < text.length; i++) {
-        const char = text[i];
-        let base;
-        let index;
-
-        if (char >= "A" && char <= "Z") {
-            base = 65;
-            index = char.charCodeAt(0) - base;
-        } else if (char >= "a" && char <= "z") {
-            base = 97;
-            index = char.charCodeAt(0) - base;
-        } else {
-            continue;
-        }
-
-        const shift = decryptMode ? ((26 - key) % 26) : key;
-        const result = (index + shift) % 26;
-
-        steps.push({
-            number: number++,
-            char,
-            index,
-            key,
-            result,
-            output: String.fromCharCode(result + base)
-        });
-    }
-
-    return steps;
-}
-
-function initializeCaesarUI() {
-    const textInput = document.getElementById("caesar-text");
-    const keyInput = document.getElementById("caesar-key");
-    const counter = document.getElementById("caesar-counter");
-    const errorBox = document.getElementById("caesar-error");
-    const output = document.getElementById("caesar-output");
-    const stepsBody = document.getElementById("caesar-steps");
-
-    if (!textInput || !keyInput) {
-        return;
-    }
-
-    function showError(error) {
-        errorBox.textContent = error.message;
-        errorBox.hidden = false;
-    }
-
-    function clearError() {
-        errorBox.textContent = "";
-        errorBox.hidden = true;
-    }
-
-    function updateCounter() {
-        const length = textInput.value.length;
-        counter.textContent = `Characters: ${length}`;
-    }
-
-    function renderSteps(text, key, decryptMode) {
-        stepsBody.innerHTML = "";
-
-        getLetterInfo(text, key, decryptMode).forEach((step) => {
-            const row = document.createElement("tr");
-            row.innerHTML = `
-                <td>${step.number}</td>
-                <td>${step.char}</td>
-                <td>${step.index}</td>
-                <td>${decryptMode ? (26 - step.key) % 26 : step.key}</td>
-                <td>${step.result}</td>
-                <td>${step.output}</td>
-            `;
-            stepsBody.appendChild(row);
-        });
-    }
-
-    function transform(decryptMode) {
-        clearError();
-
-        try {
-            const text = textInput.value;
-            const keyValue = keyInput.value.trim();
-
-            if (keyValue === "") {
-                throw new RangeError("Key must be between 0 and 25.");
-            }
-
-            const key = Number(keyValue);
-
-            const transformed = decryptMode ? decrypt(text, key) : encrypt(text, key);
-            output.textContent = transformed;
-            renderSteps(text, key, decryptMode);
-        } catch (error) {
-            showError(error);
-        }
-    }
-
-    textInput.addEventListener("input", updateCounter);
-    document.getElementById("caesar-encrypt").addEventListener("click", () => transform(false));
-    document.getElementById("caesar-decrypt").addEventListener("click", () => transform(true));
-    document.getElementById("caesar-clear").addEventListener("click", () => {
-        textInput.value = "";
-        keyInput.value = "3";
-        output.textContent = "";
-        stepsBody.innerHTML = "";
-        clearError();
-        updateCounter();
-        textInput.focus();
-    });
-
-    updateCounter();
-}
-
-if (typeof document !== "undefined") {
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initializeCaesarUI);
+    if (char >= "A" && char <= "Z") {
+      const code = char.charCodeAt(0) - 65;
+      result += String.fromCharCode(normalizeModulo(code + key) + 65);
+    } else if (char >= "a" && char <= "z") {
+      const code = char.charCodeAt(0) - 97;
+      result += String.fromCharCode(normalizeModulo(code + key) + 97);
     } else {
-        initializeCaesarUI();
+      result += char;
     }
+  }
+
+  return result;
 }
 
-if (typeof module !== "undefined" && module.exports) {
-    module.exports = { encrypt, decrypt, validateText, validateKey, getLetterInfo };
+/**
+ * Decrypts ciphertext using the Caesar Cipher.
+ * @param {string} text
+ * @param {number} key
+ * @returns {string}
+ */
+export function decrypt(text, key) {
+  const validation = validate(text, key);
+  if (!validation.valid) {
+    throw new Error(validation.error);
+  }
+
+  return encrypt(text, normalizeModulo(26 - key));
 }
 
+/**
+ * Generates step-by-step transformation data for English letters only.
+ * @param {string} text
+ * @param {number} key
+ * @param {"encrypt" | "decrypt"} mode
+ * @returns {Array<{
+ *   step: number,
+ *   char: string,
+ *   inputIndex: number,
+ *   keyChar: null,
+ *   shift: number,
+ *   resultIndex: number,
+ *   outputChar: string
+ * }>}
+ */
+export function steps(text, key, mode) {
+  const validation = validate(text, key);
+  if (!validation.valid) {
+    throw new Error(validation.error);
+  }
+
+  if (mode !== "encrypt" && mode !== "decrypt") {
+    throw new Error("Invalid mode. Use encrypt or decrypt.");
+  }
+
+  const result = [];
+  let stepNumber = 1;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    let base;
+
+    if (char >= "A" && char <= "Z") {
+      base = 65;
+    } else if (char >= "a" && char <= "z") {
+      base = 97;
+    } else {
+      continue;
+    }
+
+    const inputIndex = char.charCodeAt(0) - base;
+    const resultIndex =
+      mode === "encrypt"
+        ? normalizeModulo(inputIndex + key)
+        : normalizeModulo(inputIndex - key);
+
+    result.push({
+      step: stepNumber++,
+      char,
+      inputIndex,
+      keyChar: null,
+      shift: key,
+      resultIndex,
+      outputChar: String.fromCharCode(resultIndex + base)
+    });
+  }
+
+  return result;
+}
