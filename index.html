@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Classical Cipher — Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Classical Cipher</a>
+      <nav aria-label="Primary Navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="caesar.html">Caesar</a>
+        <a href="vigenere.html">Vigenère</a>
+        <a href="algorithms.html">Algorithms</a>
+        <a href="tests.html">Tests</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Classical Cipher Explorer</h1>
+      <p>
+        An educational front-end web application for exploring Caesar and Vigenère ciphers,
+        inspecting character-by-character transformations, and reviewing core mathematical formulas.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="caesar.html">Try Caesar Cipher</a>
+        <a class="btn btn-secondary" href="vigenere.html">Try Vigenère Cipher</a>
+      </div>
+    </section>
+
+    <section class="grid-2" aria-label="Supported Ciphers">
+      <article class="card">
+        <h2>Caesar Cipher</h2>
+        <p>
+          A monoalphabetic shift cipher that shifts each English letter by a fixed integer key
+          between 0 and 25 while preserving case, spaces, numbers, and punctuation.
+        </p>
+        <a href="caesar.html">Open Caesar Cipher →</a>
+      </article>
+
+      <article class="card">
+        <h2>Vigenère Cipher</h2>
+        <p>
+          A polyalphabetic cipher that applies a repeating alphabetic keyword over English letters
+          only, without advancing the keyword on spaces, digits, or symbols.
+        </p>
+        <a href="vigenere.html">Open Vigenère Cipher →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Classical Cipher v2.1 — Front-End Security Course Project</div>
+  </footer>
+</body>
+</html>
