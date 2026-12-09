@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classical Cipher — Tests</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html">Classical Cipher</a>
+            <nav aria-label="Primary Navigation">
+                <a href="index.html">Home</a>
+                <a href="caesar.html">Caesar</a>
+                <a href="vigenere.html">Vigenère</a>
+                <a href="algorithms.html">Algorithms</a>
+                <a class="active" href="tests.html">Tests</a>
+                <a href="about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="top-bar">
+                <h1>Automated Test Suite</h1>
+                <button type="button" class="primary" id="run-tests-btn">Run Tests</button>
+            </div>
+            <div id="test-summary" class="summary" aria-live="polite"></div>
+        </section>
+
+        <section class="card">
+            <h2>Caesar Cipher Tests</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test Name</th>
+                            <th>Input</th>
+                            <th>Key</th>
+                            <th>Expected</th>
+                            <th>Actual</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="caesar-test-results"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Vigenère Cipher Tests</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test Name</th>
+                            <th>Input</th>
+                            <th>Key</th>
+                            <th>Expected</th>
+                            <th>Actual</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vigenere-test-results"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">Classical Cipher v2.1 — Web Programing &amp; Security Of Information Systems Course
+            Project</div>
+    </footer>
+    <script type="module" src="js/tests.js"></script>
+</body>
+
+</html>
