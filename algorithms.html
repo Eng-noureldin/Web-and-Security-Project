@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classical Cipher — Algorithms</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html">Classical Cipher</a>
+            <nav aria-label="Primary Navigation">
+                <a href="index.html">Home</a>
+                <a href="caesar.html">Caesar</a>
+                <a href="vigenere.html">Vigenère</a>
+                <a class="active" href="algorithms.html">Algorithms</a>
+                <a href="tests.html">Tests</a>
+                <a href="about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Algorithms &amp; Mathematical Reference</h1>
+            <p>
+                A classical substitution cipher replaces each letter of a message with another letter
+                according to a secret key. This page explains two of them: the Caesar Cipher, which uses
+                one fixed shift, and the Vigenère Cipher, which uses a repeating keyword.
+            </p>
+            <p>
+                Letters are numbered from 0 to 25 (A = 0, B = 1, ..., Z = 25). Only English letters are
+                transformed. Letter case, spaces, digits, punctuation and non-English characters are kept.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Caesar Cipher</h2>
+            <p>
+                The Caesar Cipher shifts every letter forward by the same integer key k (0 to 25).
+                Decryption shifts the letters back by the same key. After Z, counting continues from A.
+            </p>
+
+            <h3>Formulas</h3>
+            <div class="formula-box">
+                Encryption: E(x) = (x + k) mod 26<br />
+                Decryption: D(x) = (x - k + 26) mod 26
+            </div>
+
+            <h3>Worked Example: HELLO with key 3</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Input</th>
+                            <th>Index (x)</th>
+                            <th>Key (k)</th>
+                            <th>(x + k) mod 26</th>
+                            <th>Output</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>H</td>
+                            <td>7</td>
+                            <td>3</td>
+                            <td>10</td>
+                            <td>K</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>E</td>
+                            <td>4</td>
+                            <td>3</td>
+                            <td>7</td>
+                            <td>H</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>L</td>
+                            <td>11</td>
+                            <td>3</td>
+                            <td>14</td>
+                            <td>O</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>L</td>
+                            <td>11</td>
+                            <td>3</td>
+                            <td>14</td>
+                            <td>O</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>O</td>
+                            <td>14</td>
+                            <td>3</td>
+                            <td>17</td>
+                            <td>R</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Result: <strong>HELLO</strong> encrypts to <strong>KHOOR</strong>.</p>
+        </section>
+
+        <section class="card">
+            <h2>Vigenère Cipher</h2>
+            <p>
+                The Vigenère Cipher uses an alphabetic keyword. Each keyword letter gives the shift for one
+                letter of the message, and the keyword repeats until the message ends. The keyword advances
+                on English letters only: spaces, digits, punctuation and other characters do not use up a
+                keyword letter.
+            </p>
+
+            <h3>Formulas</h3>
+            <div class="formula-box">
+                Encryption: E(i) = (P(i) + K(i)) mod 26<br />
+                Decryption: D(i) = (C(i) - K(i) + 26) mod 26
+            </div>
+            <p>P(i) is the plaintext letter index, C(i) the ciphertext letter index and K(i) the keyword letter index.
+            </p>
+
+            <h3>Worked Example: ATTACK with keyword LEMON</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Input</th>
+                            <th>P(i)</th>
+                            <th>Key Char</th>
+                            <th>K(i)</th>
+                            <th>(P(i) + K(i)) mod 26</th>
+                            <th>Output</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>A</td>
+                            <td>0</td>
+                            <td>L</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>L</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>T</td>
+                            <td>19</td>
+                            <td>E</td>
+                            <td>4</td>
+                            <td>23</td>
+                            <td>X</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>T</td>
+                            <td>19</td>
+                            <td>M</td>
+                            <td>12</td>
+                            <td>5</td>
+                            <td>F</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>A</td>
+                            <td>0</td>
+                            <td>O</td>
+                            <td>14</td>
+                            <td>14</td>
+                            <td>O</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>C</td>
+                            <td>2</td>
+                            <td>N</td>
+                            <td>13</td>
+                            <td>15</td>
+                            <td>P</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>K</td>
+                            <td>10</td>
+                            <td>L</td>
+                            <td>11</td>
+                            <td>21</td>
+                            <td>V</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Result: <strong>ATTACK</strong> encrypts to <strong>LXFOPV</strong>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">Classical Cipher v2.1 — Web Programing & Security Of Information Systems Course
+            Project</div>
+    </footer>
+</body>
+
+</html>
