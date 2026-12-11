@@ -72,7 +72,7 @@ const vigenereTests = [
     name: "Preserve mixed case and digits",
     input: "Sec-01: Test",
     key: "key",
-    expected: "Cma-01: Dcdx",
+    expected: "Cia-01: Diqd",
     actual: encryptVigenere("Sec-01: Test", "key")
   },
   {
