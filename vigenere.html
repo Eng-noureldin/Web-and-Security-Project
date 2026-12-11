@@ -159,19 +159,18 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Classical Cipher — Caesar Cipher</title>
+    <title>Classical Cipher — Vigenère Cipher</title>
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/script.js" defer></script>
 </head>
 
 <body>
     <header>
         <div class="container nav-wrap">
             <a class="brand" href="index.html">Classical Cipher</a>
-            <nav aria-label="Primary Navigation">
+            <nav>
                 <a href="index.html">Home</a>
-                <a class="active" href="caesar.html">Caesar</a>
-                <a href="vigenere.html">Vigenère</a>
+                <a href="caesar.html">Caesar</a>
+                <a class="active" href="vigenere.html">Vigenère</a>
                 <a href="algorithms.html">Algorithms</a>
                 <a href="tests.html">Tests</a>
                 <a href="about.html">About</a>
@@ -181,32 +180,37 @@
 
     <main class="container">
         <section class="card">
-            <h1>Caesar Cipher Tool</h1>
-            <p>Enter your text and choose a shift key between 0 and 25 to encrypt or decrypt.</p>
+            <h1>Vigenère Cipher Tool</h1>
+            <p>Enter your text and an alphabetic keyword (A–Z / a–z) to encrypt or decrypt.</p>
 
-            <label for="caesar-text">Input Text (Plaintext / Ciphertext)</label>
-            <textarea id="caesar-text" placeholder="Type or paste English text here..."></textarea>
+            <label for="vigenere-text">Input Text (Plaintext / Ciphertext)</label>
+            <textarea id="vigenere-text" placeholder="Type or paste English text here..."></textarea>
 
             <div class="meta-row">
                 <div class="key-box">
-                    <label for="caesar-key">Shift Key (0–25)</label>
-                    <input type="number" id="caesar-key" min="0" max="25" value="3" />
+                    <label for="vigenere-key">Keyword (Letters Only)</label>
+                    <input type="text" id="vigenere-key" placeholder="e.g. LEMON" value="LEMON" />
                 </div>
-                <div id="caesar-counter">Characters: 0</div>
+                <div id="vigenere-counter">Characters: 0</div>
             </div>
 
             <div class="actions">
-                <button type="button" class="primary" id="caesar-encrypt">Encrypt</button>
-                <button type="button" id="caesar-decrypt">Decrypt</button>
-                <button type="button" id="caesar-clear">Clear</button>
+                <button type="button" class="primary" id="vigenere-encrypt">Encrypt</button>
+                <button type="button" id="vigenere-decrypt">Decrypt</button>
+                <button type="button" id="vigenere-clear">Clear</button>
             </div>
 
-            <div id="caesar-error" class="error-box" hidden></div>
+            <div id="vigenere-error" class="error-box" hidden></div>
         </section>
 
         <section class="card">
             <h2>Output</h2>
-            <div id="caesar-output" class="output-box" aria-live="polite"></div>
+            <div id="vigenere-output" class="output-box" aria-live="polite"></div>
+
+            <h3>Repeating Keyword Alignment</h3>
+            <p>Shows how the keyword advances across English letters only (non-letters are marked with <code>.</code>).
+            </p>
+            <div id="vigenere-key-stream" class="key-stream"></div>
         </section>
 
         <section class="card">
@@ -218,15 +222,16 @@
                         <tr>
                             <th>Step #</th>
                             <th>Input Char</th>
-                            <th>Numeric Index (x)</th>
-                            <th>Shift Key (k)</th>
+                            <th>Input Index P(i)</th>
+                            <th>Key Char</th>
+                            <th>Shift K(i)</th>
                             <th>Result Index</th>
                             <th>Output Char</th>
                         </tr>
                     </thead>
-                    <tbody id="caesar-steps">
+                    <tbody id="vigenere-steps">
                         <tr>
-                            <td colspan="6">No transformation performed yet.</td>
+                            <td colspan="7">No transformation performed yet.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -235,15 +240,9 @@
     </main>
 
     <footer>
-        <div class="container">Classical Cipher v2.1 — Web Programing &amp; Security Of Information Systems Course
-            Project</div>
+        <div class="container">Classical Cipher v1.0 — Web and Security Course Project</div>
     </footer>
     <script type="module" src="js/ui.js"></script>
 </body>
 
-</html>
-    <div class="container">Classical Cipher v1.0 — Vigenère Cipher Module</div>
-  </footer>
-  <script type="module" src="js/ui.js"></script>
-</body> 
 </html>
