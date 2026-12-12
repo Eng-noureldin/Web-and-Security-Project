@@ -1,9 +1,3 @@
-/**
- * Validates the input text and Caesar shift key.
- * @param {string} text - Input text.
- * @param {number} key - Integer shift key between 0 and 25.
- * @returns {{ valid: boolean, error?: string }}
- */
 export function validate(text, key) {
   if (typeof text !== "string") {
     return {
@@ -26,12 +20,6 @@ function normalizeModulo(value) {
   return ((value % 26) + 26) % 26;
 }
 
-/**
- * Encrypts plaintext using the Caesar Cipher.
- * @param {string} text
- * @param {number} key
- * @returns {string}
- */
 export function encrypt(text, key) {
   const validation = validate(text, key);
   if (!validation.valid) {
@@ -57,12 +45,6 @@ export function encrypt(text, key) {
   return result;
 }
 
-/**
- * Decrypts ciphertext using the Caesar Cipher.
- * @param {string} text
- * @param {number} key
- * @returns {string}
- */
 export function decrypt(text, key) {
   const validation = validate(text, key);
   if (!validation.valid) {
@@ -72,21 +54,6 @@ export function decrypt(text, key) {
   return encrypt(text, normalizeModulo(26 - key));
 }
 
-/**
- * Generates step-by-step transformation data for English letters only.
- * @param {string} text
- * @param {number} key
- * @param {"encrypt" | "decrypt"} mode
- * @returns {Array<{
- *   step: number,
- *   char: string,
- *   inputIndex: number,
- *   keyChar: null,
- *   shift: number,
- *   resultIndex: number,
- *   outputChar: string
- * }>}
- */
 export function steps(text, key, mode) {
   const validation = validate(text, key);
   if (!validation.valid) {
